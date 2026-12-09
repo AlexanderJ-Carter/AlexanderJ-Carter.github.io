@@ -21,6 +21,9 @@ export const redirects: NextConfig['redirects'] = async () => {
     ...retiredPages,
     { source: '/help', destination: '/', permanent: true },
     { source: '/help/:path*', destination: '/', permanent: true },
+    // 公开探活页已退役；运维状态只在 Tailnet Hub
+    { source: '/status', destination: '/', permanent: true },
+    { source: '/api/status', destination: '/', permanent: true },
     { source: '/writing', destination: '/posts', permanent: true },
     { source: '/writing/:path*', destination: '/posts', permanent: true },
     { source: '/blog', destination: '/posts', permanent: true },

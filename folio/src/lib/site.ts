@@ -47,7 +47,6 @@ const OIDC_NEXT_ALLOW = [
   '/admin',
   '/tools',
   '/agents',
-  '/status',
   '/network',
   '/gallery',
   '/posts',

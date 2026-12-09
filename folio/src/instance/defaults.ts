@@ -67,7 +67,6 @@ export const defaultSiteNav: InstanceNavItem[] = [
   { label: '订阅', href: '/subscribe' },
   { label: '更新', href: '/updates' },
   { label: '地图', href: '/network' },
-  { label: '状态', href: '/status' },
 ]
 
 /** 顶栏回退导航（比页脚更短；CMS header 为空时使用） */

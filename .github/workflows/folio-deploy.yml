@@ -63,10 +63,14 @@ jobs:
           REMOTE: ${{ vars.FOLIO_REMOTE_PATH || '/home/ubuntu/folio' }}
         run: |
           cd "${REMOTE}"
-          # Prefer host network during build so next/font can fetch if needed.
-          DOCKER_BUILDKIT=1 docker compose -f compose.prod.yaml --env-file .env.production build
+          mkdir -p /var/cache/folio-buildkit
+          # Keep BuildKit cache across deploys (do not prune -af).
+          export DOCKER_BUILDKIT=1
+          export BUILDKIT_PROGRESS=plain
+          docker compose -f compose.prod.yaml --env-file .env.production build
           docker compose -f compose.prod.yaml --env-file .env.production up -d
-          docker builder prune -af >/dev/null 2>&1 || true
+          # Only drop dangling images; preserve builder cache for next run.
+          docker image prune -f >/dev/null 2>&1 || true
 
       - name: Health check
         env:

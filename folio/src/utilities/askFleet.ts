@@ -8,7 +8,6 @@ export type FleetHint = {
 
 const ALIASES: { re: RegExp; hostPart: string }[] = [
   { re: /mycook|菜谱|做饭|cook(?!-mcp)/i, hostPart: 'cook' },
-  { re: /flight\s*log|飞行记录|航班档案/i, hostPart: 'flight' },
   { re: /\bnetq\b|网络排查/i, hostPart: 'netq' },
   { re: /\byearly\b|一年一记/i, hostPart: 'yearly' },
   { re: /new\s*year|春节|农历新年/i, hostPart: 'newyear' },
@@ -34,10 +33,10 @@ export function inferFleetHint(question: string): FleetHint | null {
 
   if (/站群|地图|elsewhere|有哪些站|子域/i.test(text)) {
     return {
-      answer: '站群分区总图在 /network（看 / 用 / 识 + 站外）。公开探活见 /status；Agent 入口见 /agents。',
+      answer: '站群分区总图在 /network（看 / 用 / 识 + 站外）。Agent 入口见 /agents。运维状态只在内网 Hub。',
       suggestions: [
         { label: '打开地图', question: '站群地图怎么看？' },
-        { label: '服务状态', question: '现在各站通不通？' },
+        { label: 'Agent', question: 'Agent 入口页有什么？' },
       ],
       navigate: { type: 'navigate', path: '/network', label: '去站群地图' },
     }
@@ -46,7 +45,7 @@ export function inferFleetHint(question: string): FleetHint | null {
   if (/agent|mcp|skills|厨助手|问站怎么用|给.?ai/i.test(text)) {
     return {
       answer:
-        '本站问站在右下角；暗房助手在 /tools。MyCook 另有厨助手与可选 MCP；Flight Log 的 MCP 仅本地。总索引在 /agents。',
+        '本站问站在右下角；暗房助手在 /tools。MyCook 另有厨助手与可选 MCP。总索引在 /agents。',
       suggestions: [
         { label: 'Agent 页', question: 'Agent 入口页有什么？' },
         { label: '暗房助手', question: '暗房助手怎么用？' },
@@ -57,12 +56,11 @@ export function inferFleetHint(question: string): FleetHint | null {
 
   if (/状态|挂了|探活|uptime|health|通不通|监控/i.test(text)) {
     return {
-      answer: '公开轻量探活在 /status。运维内网看板（Glance 等）不对外开放。',
+      answer: '公开站不再提供状态页。运维健康与入口在 Tailnet Hub（内网）；访客可看站群地图 /network。',
       suggestions: [
-        { label: '看状态', question: '服务状态页怎么打开？' },
         { label: '站群地图', question: '站群地图在哪？' },
       ],
-      navigate: { type: 'navigate', path: '/status', label: '打开状态页' },
+      navigate: { type: 'navigate', path: '/network', label: '打开站群地图' },
     }
   }
 

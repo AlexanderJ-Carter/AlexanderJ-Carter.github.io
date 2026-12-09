@@ -19,7 +19,6 @@ export function getAtlasZones(): AtlasZone[] {
       ? [{ href: '/subscribe', label: '订阅', note: '低频通讯' }]
       : []),
     { href: '/updates', label: '更新', note: '近况与沿革' },
-    { href: '/status', label: '状态', note: '公开探活' },
   ]
 
   return [

@@ -1,6 +1,6 @@
 # Ops Portal
 
-维护者入口（站内 `/login` CTA 指向此处）。Cloudflare Access 后的工具卡片与只读探活，不是访客注册。
+维护者入口（站内 `/login` CTA 指向此处）。尾网工具卡片与只读探活，不是访客注册。管理面已迁出 Cloudflare Access（SSH Access 除外）。
 
 - UI：`public/index.html`（镜像到站上 `/ops/`）
 - 探活：`GET /api/status` · 手动检查：`POST /api/check`

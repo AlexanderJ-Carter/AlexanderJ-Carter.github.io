@@ -6,7 +6,6 @@ import { PageChrome } from '@/components/PageChrome'
 import { getAtlasZones } from '@/data/site-atlas'
 import { getFeatures, getInstance, getVisibleElsewhere } from '@/instance'
 import { elsewhereKindMeta, groupElsewhereByKind } from '@/instance/elsewhere'
-import { getCachedProbes } from '@/utilities/probeStatus'
 
 export const metadata: Metadata = {
   title: '站群地图',
@@ -42,17 +41,12 @@ export default async function NetworkPage() {
     }
   })
 
-  const probes = await getCachedProbes()
-  const up = probes.results.filter((r) => r.ok && !r.skipped).length
-  const down = probes.results.filter((r) => !r.ok && !r.skipped).length
-
   return (
     <PageChrome
       mark="Network"
       title="站群地图"
-      description="分区总图：本站看 / 用 / 识，站外按生活、产品、工具与基建展开。点任一地点即可跳转；探活摘要见下方。"
+      description="分区总图：本站看 / 用 / 识，站外按生活、产品、工具与基建展开。点任一地点即可跳转。"
       related={[
-        { href: '/status', label: '服务状态' },
         { href: '/projects', label: '项目' },
         { href: '/agents', label: 'Agent' },
         { href: '/tools', label: '工具' },
@@ -61,13 +55,6 @@ export default async function NetworkPage() {
       ]}
     >
       <div className="container max-w-5xl">
-        <p className="mb-8 text-sm text-muted-foreground">
-          公开探活摘要：正常 {up} · 异常 {down} ·{' '}
-          <Link href="/status" className="region-link">
-            查看详情
-          </Link>
-        </p>
-
         <NetworkAtlas hubLabel={hub} zones={getAtlasZones()} away={awayZones} />
 
         <p className="network-atlas__foot">
@@ -92,10 +79,6 @@ export default async function NetworkPage() {
               </Link>
             </>
           ) : null}
-          ；联邦登录与 MCP 见{' '}
-          <Link className="region-link" href="/agents">
-            Agent
-          </Link>
           。
         </p>
       </div>

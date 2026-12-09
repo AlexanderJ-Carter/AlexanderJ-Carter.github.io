@@ -45,13 +45,6 @@ export function HomeElsewhere() {
               站群地图
             </Link>
           ) : null}
-          <Link
-            href="/status"
-            className="text-[0.9rem] font-medium text-foreground/80 no-underline transition-colors hover:text-primary"
-            style={displayFont}
-          >
-            服务状态
-          </Link>
         </p>
 
         <div

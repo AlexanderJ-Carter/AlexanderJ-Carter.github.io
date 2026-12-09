@@ -261,7 +261,6 @@ export const seed = async ({
           { link: { type: 'custom', label: '工具', url: '/tools' } },
           { link: { type: 'custom', label: 'Agent', url: '/agents' } },
           { link: { type: 'custom', label: '地图', url: '/network' } },
-          { link: { type: 'custom', label: '状态', url: '/status' } },
           { link: { type: 'custom', label: '后台', url: '/admin' } },
           {
             link: {

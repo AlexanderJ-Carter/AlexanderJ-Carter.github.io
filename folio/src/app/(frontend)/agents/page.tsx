@@ -23,7 +23,6 @@ export default function AgentsPage() {
       description="站群用 Pocket ID 做联邦登录；模型流量仍经各站代理 OmniRoute，不公网裸开。"
       related={[
         { href: '/tools?t=ai', label: '暗房助手' },
-        { href: '/status', label: '服务状态' },
         ...(features.network ? [{ href: '/network', label: '站群地图' }] : []),
       ]}
     >
@@ -33,8 +32,7 @@ export default function AgentsPage() {
             Pocket ID（联邦认证）
           </h2>
           <p className="mb-4 text-sm text-muted-foreground">
-            IdP：<code>{idHost}</code>。Folio 后台、MyCook MCP、Flight Log（若开启）共用同一套
-            OIDC，不是互相发账号密码。
+            IdP：<code>{idHost}</code>。Folio 后台与 MyCook MCP 共用同一套 OIDC，不是互相发账号密码。
           </p>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
             <li>
@@ -75,10 +73,6 @@ export default function AgentsPage() {
               <Link href="/agents.json" className="region-link mx-1">
                 Agent 清单
               </Link>
-              ·
-              <Link href="/api/status" className="region-link mx-1">
-                状态 JSON
-              </Link>
             </li>
           </ul>
         </section>
@@ -108,30 +102,6 @@ export default function AgentsPage() {
                 </li>
               ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="flight-agents">
-          <h2 id="flight-agents" className="mb-3 text-xl font-semibold tracking-tight">
-            Flight Log
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            生产可开 Pocket ID OIDC 全站门禁。LLM 只服务录入辅助；stdio MCP
-            仅本地，不进公网镜像。
-          </p>
-          {products
-            .filter((p) => /flight/i.test(p.name) || /flight/i.test(p.host))
-            .map((p) => (
-              <p key={p.href} className="mt-3 text-sm">
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4"
-                >
-                  {p.name}
-                </a>
-              </p>
-            ))}
         </section>
 
         <p className="text-xs text-muted-foreground">

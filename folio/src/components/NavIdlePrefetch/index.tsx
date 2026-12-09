@@ -13,7 +13,6 @@ const ROUTES = [
   '/fun',
   '/network',
   '/agents',
-  '/status',
 ] as const
 
 export function NavIdlePrefetch() {

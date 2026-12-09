@@ -49,7 +49,6 @@ const EXTRA_ALLOWED_PATHS = new Set([
   '/fun',
   '/tools',
   '/agents',
-  '/status',
   '/awareness',
   '/network',
   '/updates',
@@ -189,7 +188,6 @@ function inferNavigate(text: string, allow: Set<string>): AskAction | null {
     [/玩乐|番茄|电台|好玩/i, '/fun', '去玩乐'],
     [/暗房助手|曝光建议|studio/i, '/tools', '去暗房助手'],
     [/agent|mcp|skills/i, '/agents', '去 Agent'],
-    [/状态|探活|uptime|health/i, '/status', '看状态'],
     [/站群|地图|network|elsewhere/i, '/network', '去站群地图'],
     [/更新|changelog|发展史/i, '/updates', '看更新'],
     [/awareness|phishdrill/i, '/awareness', '打开该页'],
@@ -267,11 +265,8 @@ function fallbackSuggestions(kb: Kb, question: string, answer = ''): Suggestion[
   if (/几点|时间|clock/i.test(hay)) {
     out.push({ label: '时间工具', question: '世界时钟工具在哪？' })
   }
-  if (/站群|地图|mycook|flight|netq|yearly|cook/i.test(hay)) {
-    out.push(
-      { label: '站群地图', question: '站群地图怎么分区？' },
-      { label: '服务状态', question: '现在各站通不通？' },
-    )
+  if (/站群|地图|mycook|netq|yearly|cook/i.test(hay)) {
+    out.push({ label: '站群地图', question: '站群地图怎么分区？' })
   }
   if (/agent|mcp|暗房助手|问站/i.test(hay)) {
     out.push(
@@ -486,7 +481,7 @@ async function callOmni(
     '3) answer：与用户同语言，2～4 句，完整收尾；可含站内路径如 /subscribe、/fun、/agents。',
     '4) 若有工具实况：必须据此作答（天气/汇率/诗词/时间），并提示可去对应页细看；不可发明气温或汇率。',
     '5) suggestions：最多 2 条，必须贴合本轮话题（禁止随机栏目）；label≤8字；question 一句短问。',
-    '6) actions：订阅类用 subscribe|unsubscribe|subscribe_status；跳转用 navigate 且 path 在允许列表。工具→/tools，玩乐天气→/fun，Agent→/agents，状态→/status，站群→/network。',
+    '6) actions：订阅类用 subscribe|unsubscribe|subscribe_status；跳转用 navigate 且 path 在允许列表。工具→/tools，玩乐天气→/fun，Agent→/agents，站群→/network。',
     '7) 不谈后台、密钥、/admin、未公开漏洞、Omni 内网地址。answer 写完再用短 suggestions，宁缺勿截。',
     '',
     'JSON 形状：',

@@ -9,7 +9,6 @@ export function GET() {
   const origin = publicOriginFromInstance()
   const elsewhere = getVisibleElsewhere()
   const cook = elsewhere.find((e) => /cook|mycook/i.test(e.name) || /cook/i.test(e.host))
-  const flight = elsewhere.find((e) => /flight/i.test(e.name) || /flight/i.test(e.host))
 
   const body = {
     version: 1,
@@ -40,15 +39,7 @@ export function GET() {
         kind: 'idp',
         url: `https://${instance.oidcDisplayHost || 'id.alexander.xin'}`,
         auth: 'oidc',
-        notes: 'Fleet IdP for Folio admin, MyCook MCP, FlightLog (optional).',
-      },
-      {
-        id: 'folio-status',
-        name: '公开状态',
-        kind: 'status',
-        url: `${origin}/status`,
-        api: `${origin}/api/status`,
-        auth: 'none',
+        notes: 'Fleet IdP for Folio admin and MyCook MCP.',
       },
       ...(cook
         ? [
@@ -59,18 +50,6 @@ export function GET() {
               url: cook.href,
               auth: 'varies',
               notes: 'Cook site + optional MCP at cook-mcp; see MyCook docs.',
-            },
-          ]
-        : []),
-      ...(flight
-        ? [
-            {
-              id: 'flightlog',
-              name: flight.name,
-              kind: 'product' as const,
-              url: flight.href,
-              auth: 'oidc-optional',
-              notes: 'Personal flight archive; local stdio MCP only.',
             },
           ]
         : []),

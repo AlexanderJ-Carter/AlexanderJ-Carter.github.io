@@ -27,13 +27,6 @@
       "kind": "product"
     },
     {
-      "name": "Flight Log",
-      "host": "flightlog.alexander.xin",
-      "href": "https://flightlog.alexander.xin",
-      "desc": "飞行记录与航程笔记",
-      "kind": "product"
-    },
-    {
       "name": "netq",
       "host": "netq.alexander.xin",
       "href": "https://netq.alexander.xin",
@@ -154,14 +147,6 @@
         "href": "https://github.com/AlexanderJ-Carter/MyCook",
         "hrefLabel": "源码 →",
         "demoHref": "https://cook.alexander.xin",
-        "demoLabel": "打开 →"
-      },
-      {
-        "title": "Flight Log",
-        "description": "个人飞行记录站：航程、机型与笔记，与主站同一套登录与 Cookie 约定。",
-        "status": "进行中",
-        "tags": ["航程", "产品"],
-        "demoHref": "https://flightlog.alexander.xin",
         "demoLabel": "打开 →"
       },
       {
